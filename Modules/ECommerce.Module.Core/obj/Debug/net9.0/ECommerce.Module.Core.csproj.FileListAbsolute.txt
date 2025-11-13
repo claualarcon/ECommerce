@@ -1,0 +1,11 @@
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\bin\Debug\net9.0\ECommerce.Module.Core.deps.json
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\bin\Debug\net9.0\ECommerce.Module.Core.dll
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\bin\Debug\net9.0\ECommerce.Module.Core.pdb
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.AssemblyInfoInputs.cache
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.AssemblyInfo.cs
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.csproj.CoreCompileInputs.cache
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.dll
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\refint\ECommerce.Module.Core.dll
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ECommerce.Module.Core.pdb
+C:\Bootcamp4-0\Proyecto_ECommerce\Modules\ECommerce.Module.Core\obj\Debug\net9.0\ref\ECommerce.Module.Core.dll

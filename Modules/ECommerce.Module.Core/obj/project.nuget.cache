@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "SzKwn88oa2I=",
+  "success": true,
+  "projectFilePath": "C:\\Bootcamp4-0\\Proyecto_ECommerce\\Modules\\ECommerce.Module.Core\\ECommerce.Module.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\claud\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
