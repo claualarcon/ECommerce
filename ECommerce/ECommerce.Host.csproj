@@ -1,18 +1,31 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
-  </ItemGroup>
+	<ItemGroup>
+	  <None Include="ECommerce.sln" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Modules\ECommerce.Module.Core\ECommerce.Module.Core.csproj" />
-    <ProjectReference Include="..\Modules\ECommerce.Module.Product\ECommerce.Module.Product.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	</ItemGroup>
+
+	<!-- Referencias a los módulos -->
+	<ItemGroup>
+		<ProjectReference Include="..\Modules\Ecommerce.Module.User\Ecommerce.Module.User.csproj" />
+		<ProjectReference Include="..\Modules\Ecommerce.Module.Core\ECommerce.Module.Core.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Controllers\" />
+	</ItemGroup>
+
+	<!-- Necesario para migraciones -->
 
 </Project>
