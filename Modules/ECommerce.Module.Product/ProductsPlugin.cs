@@ -19,5 +19,10 @@ namespace ECommerce.Module.Product
             // Mapea un endpoint de prueba
             app.MapGet("/productos/test", () => "Módulo Productos funcionando correctamente");
         }
+
+        public void MapEndpoints(WebApplication app)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

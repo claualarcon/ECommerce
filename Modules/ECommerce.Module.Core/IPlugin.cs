@@ -9,5 +9,6 @@ namespace ECommerce.Module.Core
         string Name { get; }
         void ConfigureServices(IServiceCollection services);
         void Configure(WebApplication app);
+        void MapEndpoints(WebApplication app);
     }
 }
