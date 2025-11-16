@@ -11,7 +11,7 @@ builder.Services.AddOpenApi();
 //-----------------------------------//
 
 // ----------------------------------------------------
-// Descubrir e inicializar los módulos (plugins)
+// Descubrir e inicializar los mï¿½dulos (plugins)
 // ----------------------------------------------------
 var pluginType = typeof(IPlugin);
 
@@ -41,13 +41,13 @@ var pluginInstances = AppDomain.CurrentDomain
     }
 
 // ----------------------------------------------------
-// Construir aplicación
+// Construir aplicaciï¿½n
 // ----------------------------------------------------
 
 var app = builder.Build();
 
 // ----------------------------------------------------
-// Configuración del entorno y middleware base
+// Configuraciï¿½n del entorno y middleware base
 // ----------------------------------------------------
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -67,12 +67,12 @@ app.MapControllers();
 // ----------------------------------------------------
 foreach (var plugin in pluginInstances)
 {
-    Console.WriteLine($"[Plugin] Configurando módulo: {plugin.Name}");
+    Console.WriteLine($"[Plugin] Configurando mï¿½dulo: {plugin.Name}");
     plugin.Configure(app);
 }
 
 // ----------------------------------------------------
-//Ejecutar la aplicación
+//Ejecutar la aplicaciï¿½n
 // ----------------------------------------------------
 
 app.Run();
