@@ -1,39 +1,75 @@
-using Ecommerce.Module.User.Data;
+using System.Reflection;
+using ECommerce.Module.Core;
 using Microsoft.EntityFrameworkCore;
+using ECommerce.Host.Extensions; // <-- Importante
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------------------------
-// PostgreSQL Connection
-// ---------------------------
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// Detectar todos los módulos automáticamente
+var pluginAssemblyPaths = Directory
+    .GetFiles(AppContext.BaseDirectory, "Ecommerce.Module.*.dll");
 
-// ---------------------------
-// Register DbContexts
-// ---------------------------
-builder.Services.AddDbContext<UserDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        npgsql => npgsql.MigrationsAssembly("Ecommerce.Module.User")
-    )
-);
+var pluginAssemblies = pluginAssemblyPaths
+    .Select(Assembly.LoadFrom)
+    .ToList();
 
-// ---------------------------
-// Controllers from modules
-// ---------------------------
-builder.Services.AddControllers()
-    .AddApplicationPart(typeof(UserDbContext).Assembly);
+// Ejecutar ConfigureServices() de cada plugin
+foreach (var assembly in pluginAssemblies)
+{
+    var pluginTypes = assembly.GetTypes()
+        .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsInterface);
 
-// ---------------------------
+    foreach (var type in pluginTypes)
+    {
+        var plugin = (IPlugin)Activator.CreateInstance(type)!;
+        plugin.ConfigureServices(builder.Services);
+    }
+}
+
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
-// Auto-migrate in dev
-if (app.Environment.IsDevelopment())
+// Ejecutar Configure() de cada plugin
+foreach (var assembly in pluginAssemblies)
 {
-    using var scope = app.Services.CreateScope();
-    var db = scope.ServiceProvider.GetRequiredService<UserDbContext>();
-    db.Database.Migrate();
+    var pluginTypes = assembly.GetTypes()
+        .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsInterface);
+
+    foreach (var type in pluginTypes)
+    {
+        var plugin = (IPlugin)Activator.CreateInstance(type)!;
+        plugin.Configure(app);
+    }
+}
+
+// Ejecutar MapEndpoints() de cada plugin
+foreach (var assembly in pluginAssemblies)
+{
+    var pluginTypes = assembly.GetTypes()
+        .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsInterface);
+
+    foreach (var type in pluginTypes)
+    {
+        var plugin = (IPlugin)Activator.CreateInstance(type)!;
+        plugin.MapEndpoints(app);
+    }
 }
 
 app.MapControllers();
+
+
+// -----------------------------------------------------------
+// AUTO-MIGRACIONES DE TODOS LOS DB CONTEXT REGISTRADOS
+// -----------------------------------------------------------
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var provider = scope.ServiceProvider;
+
+    provider.ApplyAllMigrations(builder.Services);
+}
+
+// -----------------------------------------------------------
+
 app.Run();

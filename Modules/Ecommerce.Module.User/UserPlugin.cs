@@ -1,23 +1,29 @@
-﻿using ECommerce.Module.Core;
+﻿using Ecommerce.Module.User.Data;
+using ECommerce.Module.Core;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ECommerce.Module.User
+public class UserPlugin : IPlugin
 {
-    public class UserPlugin : IPlugin
+    public string Name => "User";
+
+    public void ConfigureServices(IServiceCollection services)
     {
-        public string Name => "Users";
+        services.AddDbContext<UserDbContext>(options =>
+            options.UseNpgsql(
+                "name=DefaultConnection",
+                x => x.MigrationsAssembly("Ecommerce.Module.User")
+            ));
+    }
 
-        public void ConfigureServices(IServiceCollection services)
-        {
-            // Agrega servicios específicos del módulo
-            services.AddControllers();
-        }
+    public void Configure(WebApplication app)
+    {
+        // Middlewares propios del módulo si los necesitás
+    }
 
-        public void Configure(WebApplication app)
-        {
-            // Mapea un endpoint de prueba
-            app.MapGet("/User/test", () => "Módulo Productos funcionando correctamente");
-        }
+    public void MapEndpoints(WebApplication app)
+    {
+        app.MapGet("/user/test", () => "User module OK");
     }
 }
