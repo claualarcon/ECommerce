@@ -3,22 +3,17 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.Host.Extensions
 {
-    public static class DatabaseMigrationExtensions
+    public static class MigrationExtensions
     {
-        public static void ApplyAllMigrations(this IServiceProvider serviceProvider, IServiceCollection services)
+        public static void ApplyAllMigrations(this IServiceProvider provider)
         {
-            // Buscar todos los servicios que sean DbContext registrados en DI
-            var dbContextDescriptors = services
-                .Where(s => typeof(DbContext).IsAssignableFrom(s.ServiceType))
-                .ToList();
+            // Obtener todos los DbContext registrados
+            var dbContexts = provider
+                .GetServices<DbContext>();
 
-            foreach (var descriptor in dbContextDescriptors)
+            foreach (var dbContext in dbContexts)
             {
-                using var scope = serviceProvider.CreateScope();
-
-                var context = (DbContext)scope.ServiceProvider.GetRequiredService(descriptor.ServiceType);
-
-                context.Database.Migrate();
+                dbContext.Database.Migrate();
             }
         }
     }

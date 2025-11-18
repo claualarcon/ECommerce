@@ -1,4 +1,6 @@
 ﻿using Ecommerce.Module.User.Data;
+using Ecommerce.Module.User.Interfaces;
+using Ecommerce.Module.User.Services;
 using ECommerce.Module.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -10,11 +12,15 @@ public class UserPlugin : IPlugin
 
     public void ConfigureServices(IServiceCollection services)
     {
+        // Registrar DbContext
         services.AddDbContext<UserDbContext>(options =>
             options.UseNpgsql(
                 "name=DefaultConnection",
                 x => x.MigrationsAssembly("Ecommerce.Module.User")
             ));
+
+        // Registrar Services
+        services.AddScoped<IUserService, UserService>();
     }
 
     public void Configure(WebApplication app)
@@ -24,6 +30,5 @@ public class UserPlugin : IPlugin
 
     public void MapEndpoints(WebApplication app)
     {
-        app.MapGet("/user/test", () => "User module OK");
     }
 }
