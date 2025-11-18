@@ -4,7 +4,8 @@ namespace Ecommerce.Module.User.Data
 {
     public class UserDbContext : DbContext
     {
-        public UserDbContext(DbContextOptions<UserDbContext> options) : base(options)
+        public UserDbContext(DbContextOptions<UserDbContext> options)
+            : base(options)
         {
         }
 
@@ -14,23 +15,24 @@ namespace Ecommerce.Module.User.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Models.User>(entity =>
-            {
-                entity.HasKey(u => u.ID);
+            var entity = modelBuilder.Entity<Models.User>();
 
-                entity.Property(u => u.Name)
-                    .IsRequired()
-                    .HasMaxLength(200);
+            entity.ToTable("Users");
 
-                entity.HasIndex(u => u.Email)
-                    .IsUnique();
+            entity.HasKey(u => u.ID);
 
-                entity.HasIndex(u => u.Password)
-                    .IsUnique();
+            entity.Property(u => u.ID)
+                .ValueGeneratedOnAdd();
 
-                entity.Property(u => u.CreateAt)
-                    .IsRequired();
-            });
+            entity.Property(u => u.Name)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            entity.HasIndex(u => u.Email)
+                .IsUnique();
+
+            entity.Property(u => u.CreateAt)
+                .IsRequired();
         }
     }
 }
