@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Data;
 
 namespace Ecommerce.Module.User.Models
 {
@@ -20,8 +21,10 @@ namespace Ecommerce.Module.User.Models
 
         [Required]
         [MaxLength(255)]
-        public string Password { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
 
         public DateTime CreateAt { get; set; } = DateTime.UtcNow;
+        public int RoleId { get; set; }   // FK
+        public Role Role { get; set; } = null!;
     }
 }

@@ -30,8 +30,9 @@ namespace Ecommerce.Module.User.Services
                 {
                     Name = dto.Name,
                     Email = dto.Email,
-                    Password = "",
-                    CreateAt = DateTime.UtcNow
+                    PasswordHash = dto.Password,
+                    CreateAt = DateTime.UtcNow,
+                    RoleId = dto.IdRole
                 });
                 await _context.SaveChangesAsync();
 
@@ -43,7 +44,8 @@ namespace Ecommerce.Module.User.Services
                 {
                     ID = lastUser.ID,
                     Name = lastUser.Name,
-                    Email = lastUser.Email
+                    Email = lastUser.Email,
+                    IdRole = lastUser.RoleId
                 };
                 return user;
             }
