@@ -6,7 +6,7 @@ namespace Ecommerce.Module.User.Models
     public class User
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]  // IDENTITY en PostgreSQL
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public Guid ID { get; set; } = Guid.NewGuid();
 
         [Required]

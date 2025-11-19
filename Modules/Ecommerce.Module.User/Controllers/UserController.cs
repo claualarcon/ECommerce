@@ -2,6 +2,7 @@
 using Ecommerce.Module.User.Interfaces;
 using Ecommerce.Module.User.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 
 namespace Ecommerce.Module.User.Controllers
 {
@@ -34,8 +35,8 @@ namespace Ecommerce.Module.User.Controllers
             }
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserById(int id)
+        [HttpGet("GetUserById/{id}")]
+        public async Task<IActionResult> GetUserById(string id)
         {
             var user = await _userService.GetUserByIdAsync(id);
             if (user == null)
@@ -43,6 +44,18 @@ namespace Ecommerce.Module.User.Controllers
                 return NotFound(new { message = "Usuario no encontrado" });
             }
             return Ok(user);
+        }
+
+        [HttpGet("GetAll")]
+        public async Task<IActionResult> GetAll()
+        {
+            List<UserDto> lstUser = await _userService.GetAllAsync();
+
+            if (lstUser == null || lstUser.Count() == 0)
+            {
+                return NotFound(new { message = "Usuario no encontrado" });
+            }
+            return Ok(lstUser);
         }
 
     }
