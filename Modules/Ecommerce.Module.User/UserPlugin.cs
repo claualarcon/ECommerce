@@ -21,6 +21,9 @@ public class UserPlugin : IPlugin
 
         // Registrar Services
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<ICityService, CityService>();
+        services.AddScoped<ICountryService, CountryService>();
+        services.AddScoped<IProvinceService, ProvinceService>();
     }
 
     public void Configure(WebApplication app)

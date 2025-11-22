@@ -1,6 +1,7 @@
 ﻿using Ecommerce.Module.User.Data;
 using Ecommerce.Module.User.DTOs;
 using Ecommerce.Module.User.Interfaces;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -26,14 +27,28 @@ namespace Ecommerce.Module.User.Services
                 if (existingUser != null)
                     throw new Exception("User ready exist");
 
+                if(!ConfirmEmail(dto.Email, dto.EmailConfirmed))
+                    throw new Exception("Emails do not match");
+
+                var passwordHasher = HasPass(dto.Password);
+
                 await _context.Users.AddAsync(new Models.User
                 {
                     Name = dto.Name,
+                    LastName = dto.LastName,
                     Email = dto.Email,
-                    PasswordHash = dto.Password,
+                    PasswordHash = passwordHasher,
+                    PhoneNumber = dto.PhoneNumber,
+                    BillingAddress = dto.BillingAddress,
+                    BillingAddress2 = dto.BillingAddress2,
+                    PostalCode = dto.PostalCode,
+                    IdCountry = dto.IdCountry,
+                    IdProvince = dto.IdProvince,
+                    IdCity = dto.IdCity,
                     CreateAt = DateTime.UtcNow,
                     RoleId = dto.IdRole
                 });
+
                 await _context.SaveChangesAsync();
 
                 var lastUser = await _context.Users
@@ -54,6 +69,17 @@ namespace Ecommerce.Module.User.Services
 
                 throw ex;
             }
+        }
+
+        private string HasPass(string pass)
+        {
+            string hashedPass = pass;
+            return hashedPass;
+        }
+
+        private bool ConfirmEmail(string email, string emailConfirmed)
+        {
+            return email == emailConfirmed;
         }
 
         public async Task<UserDto> GetUserByIdAsync(string id)

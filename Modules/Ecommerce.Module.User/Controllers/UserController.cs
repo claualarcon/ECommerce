@@ -1,7 +1,9 @@
 ﻿using Ecommerce.Module.User.DTOs;
 using Ecommerce.Module.User.Interfaces;
 using Ecommerce.Module.User.Models;
+using Ecommerce.Module.User.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 
 namespace Ecommerce.Module.User.Controllers
@@ -14,7 +16,7 @@ namespace Ecommerce.Module.User.Controllers
 
         public UserController(IUserService userService)
         {
-            _userService = userService;
+            _userService = userService;        
         }
 
         [HttpPost("CreateUser")]
@@ -57,6 +59,5 @@ namespace Ecommerce.Module.User.Controllers
             }
             return Ok(lstUser);
         }
-
     }
 }
