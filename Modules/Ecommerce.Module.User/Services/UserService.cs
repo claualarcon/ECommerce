@@ -11,6 +11,7 @@ namespace Ecommerce.Module.User.Services
     public class UserService : IUserService
     {
         private readonly UserDbContext _context;
+        private readonly Security.PasswordHasher _passwordHasher = new Security.PasswordHasher();
 
         public UserService(UserDbContext context)
         {
@@ -28,9 +29,12 @@ namespace Ecommerce.Module.User.Services
                     throw new Exception("User ready exist");
 
                 if(!ConfirmEmail(dto.Email, dto.EmailConfirmed))
+                {
                     throw new Exception("Emails do not match");
+                }
+                   
 
-                var passwordHasher = HasPass(dto.Password);
+                var passwordHasher = _passwordHasher.HashPassword(dto.Password); ;
 
                 await _context.Users.AddAsync(new Models.User
                 {
@@ -69,12 +73,6 @@ namespace Ecommerce.Module.User.Services
 
                 throw ex;
             }
-        }
-
-        private string HasPass(string pass)
-        {
-            string hashedPass = pass;
-            return hashedPass;
         }
 
         private bool ConfirmEmail(string email, string emailConfirmed)

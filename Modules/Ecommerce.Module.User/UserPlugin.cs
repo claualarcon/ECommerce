@@ -1,6 +1,7 @@
 ﻿using Ecommerce.Module.User.Data;
 using Ecommerce.Module.User.Interfaces;
 using Ecommerce.Module.User.Services;
+using Ecommerce.Module.User.Services.Security;
 using ECommerce.Module.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,10 @@ public class UserPlugin : IPlugin
         services.AddScoped<ICityService, CityService>();
         services.AddScoped<ICountryService, CountryService>();
         services.AddScoped<IProvinceService, ProvinceService>();
+        services.AddScoped<IAuthService, AuthService>();
+        // Registrar Security Services
+        services.AddSingleton<PasswordHasher>();
+        services.AddScoped<JwtService>();
     }
 
     public void Configure(WebApplication app)

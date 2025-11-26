@@ -33,7 +33,7 @@ namespace Ecommerce.Module.User.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Error interno del servidor", error = ex.Message });
+                return StatusCode(422, new { error = ex.Message });
             }
         }
 

@@ -1,7 +1,8 @@
 using System.Reflection;
 using ECommerce.Module.Core;
-using Microsoft.EntityFrameworkCore;
 using ECommerce.Host.Extensions;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +33,27 @@ foreach (var assembly in pluginAssemblies)
     }
 }
 
+builder.Services
+    .AddAuthentication("Bearer")
+    .AddJwtBearer("Bearer", options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])
+            )
+        };
+    });
+
+builder.Services.AddAuthorization();
+
+
 // -----------------------------------------------------------
 // 3. REGISTRAR CONTROLLERS DEL HOST + MÓDULOS
 // -----------------------------------------------------------
@@ -42,10 +64,30 @@ foreach (var assembly in pluginAssemblies)
     mvcBuilder.AddApplicationPart(assembly);
 }
 
+// -----------------------------------------------------------
+// 4. CONFIGURACION DE CORS
+// -----------------------------------------------------------
+
+string MyCorsPolicy = "CorsPolicy";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: MyCorsPolicy,
+        policy =>
+        {
+            policy
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials() // si vas a usar cookies o auth
+                .SetIsOriginAllowed(origin => true); // permite cualquier dominio (ideal para desarrollo)
+        });
+});
+
+
 var app = builder.Build();
 
 // -----------------------------------------------------------
-// 4. EJECUTAR Configure() DE LOS PLUGINS
+// 5. EJECUTAR Configure() DE LOS PLUGINS
 // -----------------------------------------------------------
 foreach (var assembly in pluginAssemblies)
 {
@@ -60,7 +102,7 @@ foreach (var assembly in pluginAssemblies)
 }
 
 // -----------------------------------------------------------
-// 5. EJECUTAR MapEndpoints() SOLO PARA MINIMAL APIs
+// 6. EJECUTAR MapEndpoints() SOLO PARA MINIMAL APIs
 // -----------------------------------------------------------
 foreach (var assembly in pluginAssemblies)
 {
@@ -75,7 +117,7 @@ foreach (var assembly in pluginAssemblies)
 }
 
 // -----------------------------------------------------------
-// 6. AUTO-MIGRACIONES (DESARROLLO SOLAMENTE)
+// 7. AUTO-MIGRACIONES (DESARROLLO SOLAMENTE)
 // -----------------------------------------------------------
 if (app.Environment.IsDevelopment())
 {
@@ -85,9 +127,15 @@ if (app.Environment.IsDevelopment())
     provider.ApplyAllMigrations();
 }
 
+
 // -----------------------------------------------------------
-// 7. MAPEAR CONTROLLERS (UNA SOLA VEZ)
+// 8. MAPEAR CONTROLLERS (UNA SOLA VEZ)
 // -----------------------------------------------------------
+app.UseRouting();
+app.UseCors(MyCorsPolicy);
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapControllers();
 
 app.Run();
