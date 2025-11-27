@@ -28,8 +28,9 @@ namespace Ecommerce.Module.User.Configurations
                 .IsRequired();
 
             entity.HasOne(u => u.Role)
-                .WithMany(r => r.Users)
-                .HasForeignKey(u => u.RoleId);
+                .WithMany()
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(u => u.Country)
                 .WithMany()

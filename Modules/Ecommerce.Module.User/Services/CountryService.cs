@@ -26,7 +26,7 @@ namespace Ecommerce.Module.User.Services
                 {
                     lstCountryDto.Add(new CountryDto
                     {
-                        ID = item.Id,
+                        Id = item.Id,
                         Name = item.Name
                     });
                 }
@@ -48,7 +48,7 @@ namespace Ecommerce.Module.User.Services
                     Country != null ?
                     (new CountryDto
                     {
-                        ID = Country.Id,
+                        Id = Country.Id,
                         Name = Country.Name
                     }) : null;
 
