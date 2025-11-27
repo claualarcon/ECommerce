@@ -1,7 +1,6 @@
 ﻿using Ecommerce.Module.User.Data;
 using Ecommerce.Module.User.DTOs;
 using Ecommerce.Module.User.Interfaces;
-using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -11,14 +10,14 @@ namespace Ecommerce.Module.User.Services
     public class UserService : IUserService
     {
         private readonly UserDbContext _context;
-        private readonly Security.PasswordHasher _passwordHasher = new Security.PasswordHasher();
+        private readonly Security.PasswordHasher _passwordHasher = new();
 
         public UserService(UserDbContext context)
         {
             _context = context;
         }
 
-        public async Task<UserDto> CreateUserAsync(CreateUserDto dto)
+        public async Task<RegisterUserDto> CreateUserAsync(CreateUserDto dto)
         {
             try
             {
@@ -36,7 +35,7 @@ namespace Ecommerce.Module.User.Services
 
                 var passwordHasher = _passwordHasher.HashPassword(dto.Password); ;
 
-                await _context.Users.AddAsync(new Models.User
+                Models.User newUser = new()
                 {
                     Name = dto.Name,
                     LastName = dto.LastName,
@@ -51,26 +50,34 @@ namespace Ecommerce.Module.User.Services
                     IdCity = dto.IdCity,
                     CreateAt = DateTime.UtcNow,
                     RoleId = dto.IdRole
-                });
+                };
 
-                await _context.SaveChangesAsync();
+                await _context.Users.AddAsync(newUser);
+
+                int response = await _context.SaveChangesAsync();
+
+                if (response == 0)
+                    return null;
 
                 var lastUser = await _context.Users
-                    .OrderByDescending(u => u.ID)
-                    .FirstOrDefaultAsync();
+                    .Include(u => u.Role)
+                   .OrderByDescending(u => u.ID)
+                   .FirstOrDefaultAsync();
 
-                var user = new UserDto
+                return new RegisterUserDto
                 {
-                    ID = lastUser.ID,
-                    Name = lastUser.Name,
+                    Id = lastUser.ID.ToString(),
                     Email = lastUser.Email,
-                    IdRole = lastUser.RoleId
+                    FullName = lastUser.Name + " " + lastUser.LastName,
+                    Role = new RoleDto
+                    {
+                        Id = lastUser.Role.ID,
+                        Name = lastUser.Role.Name
+                    }
                 };
-                return user;
             }
             catch (Exception ex)
             {
-
                 throw ex;
             }
         }
@@ -84,13 +91,43 @@ namespace Ecommerce.Module.User.Services
         {
             try
             {
-                Models.User user = await _context.Users.FirstAsync(x => x.ID == Guid.Parse(id));
+                Models.User user = await _context.Users
+                                                .Include(x => x.Role)
+                                                .Include(x => x.City)
+                                                .Include(x => x.Province)
+                                                .Include(x => x.Country)
+                                                .FirstAsync(x => x.ID == Guid.Parse(id));
 
-                UserDto userDto = new UserDto
+                UserDto userDto = new()
                 {
                     ID = user.ID,
                     Name = user.Name,
-                    Email = user.Email
+                    Email = user.Email,
+                    Role = new RoleDto
+                    {
+                        Id = user.Role.ID,
+                        Name = user.Role.Name
+                    },
+                    PhoneNumber = user.PhoneNumber,
+                    BillingAddress = user.BillingAddress,
+                    BillingAddress2 = user.BillingAddress2,
+                    PostalCode = user.PostalCode,
+                    CityDto = user.City != null ? new CityDto
+                    {
+                        Id = user.City.Id,
+                        Name = user.City.Name
+                    } : null,
+                    ProvinceDto = user.Province != null ? new ProvinceDto
+                    {
+                        Id = user.Province.Id,
+                        Name = user.Province.Name
+                    } : null,
+                    CountryDto = user.Country != null ? new CountryDto
+                    {
+                        Id= user.Country.Id,
+                        Name = user.Country.Name
+                    } : null
+
                 };
 
                 if (user == null)

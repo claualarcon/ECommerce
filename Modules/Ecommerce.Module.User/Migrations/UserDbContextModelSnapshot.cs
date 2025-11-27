@@ -700,9 +700,9 @@ namespace Ecommerce.Module.User.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Ecommerce.Module.User.Models.Role", "Role")
-                        .WithMany("Users")
+                        .WithMany()
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("City");
@@ -727,11 +727,6 @@ namespace Ecommerce.Module.User.Migrations
             modelBuilder.Entity("Ecommerce.Module.User.Models.Province", b =>
                 {
                     b.Navigation("Cities");
-                });
-
-            modelBuilder.Entity("Ecommerce.Module.User.Models.Role", b =>
-                {
-                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

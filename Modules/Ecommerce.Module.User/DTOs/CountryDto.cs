@@ -8,7 +8,7 @@ namespace Ecommerce.Module.User.DTOs
 {
     public class CountryDto
     {
-        public int ID { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
     }
 }

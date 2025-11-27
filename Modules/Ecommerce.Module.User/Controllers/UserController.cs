@@ -1,10 +1,6 @@
 ﻿using Ecommerce.Module.User.DTOs;
 using Ecommerce.Module.User.Interfaces;
-using Ecommerce.Module.User.Models;
-using Ecommerce.Module.User.Data;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 
 namespace Ecommerce.Module.User.Controllers
 {
@@ -24,8 +20,12 @@ namespace Ecommerce.Module.User.Controllers
         {
             try
             {
-                UserDto user = await _userService.CreateUserAsync(dto);
-                return Created($"/api/user/{user.ID}", user);
+                RegisterUserDto user = await _userService.CreateUserAsync(dto);
+                
+                if (user == null)
+                    return BadRequest(new { message = "User could not be created." });
+
+                return Created($"/api/user/{user.Id}", user);
             }
             catch (InvalidOperationException ex)
             {
@@ -43,7 +43,7 @@ namespace Ecommerce.Module.User.Controllers
             var user = await _userService.GetUserByIdAsync(id);
             if (user == null)
             {
-                return NotFound(new { message = "Usuario no encontrado" });
+                return NotFound(new { message = "User not found." });
             }
             return Ok(user);
         }
@@ -55,7 +55,7 @@ namespace Ecommerce.Module.User.Controllers
 
             if (lstUser == null || lstUser.Count() == 0)
             {
-                return NotFound(new { message = "Usuario no encontrado" });
+                return NotFound(new { message = "User not found." });
             }
             return Ok(lstUser);
         }
