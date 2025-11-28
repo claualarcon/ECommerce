@@ -6,11 +6,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Detectar todos los módulos automáticamente
 var pluginAssemblyPaths = Directory
-    .GetFiles(AppContext.BaseDirectory, "Ecommerce.Module.*.dll");
+    .GetFiles(AppContext.BaseDirectory, "ECommerce.Module.*.dll", SearchOption.AllDirectories);
 
 var pluginAssemblies = pluginAssemblyPaths
     .Select(Assembly.LoadFrom)
     .ToList();
+
+
+Console.WriteLine("ARCHIVOS DETECTADOS:");
 
 // Ejecutar ConfigureServices() de cada plugin
 foreach (var assembly in pluginAssemblies)
@@ -21,7 +24,7 @@ foreach (var assembly in pluginAssemblies)
     foreach (var type in pluginTypes)
     {
         var plugin = (IPlugin)Activator.CreateInstance(type)!;
-        plugin.ConfigureServices(builder.Services);
+        plugin.ConfigureServices(builder.Services, builder.Configuration);
     }
 }
 
