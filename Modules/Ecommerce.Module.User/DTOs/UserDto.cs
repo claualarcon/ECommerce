@@ -12,6 +12,7 @@ namespace Ecommerce.Module.User.DTOs
     {
         public Guid ID { get; set; }
         public string Name { get; set; }
+        public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; } = string.Empty;
         public string BillingAddress { get; set; } = string.Empty;

@@ -27,11 +27,11 @@ namespace Ecommerce.Module.User.Services
                 if (existingUser != null)
                     throw new Exception("User ready exist");
 
-                if(!ConfirmEmail(dto.Email, dto.EmailConfirmed))
+                if (!ConfirmEmail(dto.Email, dto.EmailConfirmed))
                 {
                     throw new Exception("Emails do not match");
                 }
-                   
+
 
                 var passwordHasher = _passwordHasher.HashPassword(dto.Password); ;
 
@@ -124,10 +124,9 @@ namespace Ecommerce.Module.User.Services
                     } : null,
                     CountryDto = user.Country != null ? new CountryDto
                     {
-                        Id= user.Country.Id,
+                        Id = user.Country.Id,
                         Name = user.Country.Name
                     } : null
-
                 };
 
                 if (user == null)
@@ -137,7 +136,6 @@ namespace Ecommerce.Module.User.Services
             }
             catch (Exception ex)
             {
-
                 throw ex;
             }
         }
@@ -146,17 +144,49 @@ namespace Ecommerce.Module.User.Services
         {
             try
             {
-                List<Models.User> lstUser = await _context.Users.ToListAsync() ?? throw new Exception("User not found");
-                List<UserDto> lstUserDto = new List<UserDto>();
+                List<Models.User> lstUser = await _context.Users
+                                                .Include(x => x.Role)
+                                                .Include(x => x.City)
+                                                .Include(x => x.Province)
+                                                .Include(x => x.Country)
+                                                .ToListAsync() ?? throw new Exception("User not found");
+                List<UserDto> lstUserDto = [];
 
                 foreach (var user in lstUser)
                 {
-                    lstUserDto.Add(new UserDto
+                    UserDto userDto = new()
                     {
                         ID = user.ID,
                         Name = user.Name,
-                        Email = user.Email
-                    });
+                        LastName = user.LastName,
+                        Email = user.Email,
+                        Role = new RoleDto
+                        {
+                            Id = user.Role.ID,
+                            Name = user.Role.Name
+                        },
+                        PhoneNumber = user.PhoneNumber,
+                        BillingAddress = user.BillingAddress,
+                        BillingAddress2 = user.BillingAddress2,
+                        PostalCode = user.PostalCode,
+                        CityDto = user.City != null ? new CityDto
+                        {
+                            Id = user.City.Id,
+                            Name = user.City.Name
+                        } : null,
+                        ProvinceDto = user.Province != null ? new ProvinceDto
+                        {
+                            Id = user.Province.Id,
+                            Name = user.Province.Name
+                        } : null,
+                        CountryDto = user.Country != null ? new CountryDto
+                        {
+                            Id = user.Country.Id,
+                            Name = user.Country.Name
+                        } : null
+                    };
+
+                    lstUserDto.Add(userDto);
                 }
 
                 return lstUserDto;
