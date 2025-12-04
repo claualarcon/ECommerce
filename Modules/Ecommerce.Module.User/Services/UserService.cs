@@ -197,5 +197,44 @@ namespace Ecommerce.Module.User.Services
 
             }
         }
+
+        public async Task<bool> UpdateUserAsync(UserDto dto)
+        {
+            try
+            {
+                Models.User? user = await _context.Users
+                    .Include(x => x.Role)
+                    .Include(x => x.City)
+                    .Include(x => x.Province)
+                    .Include(x => x.Country)
+                    .FirstOrDefaultAsync(x => x.ID == dto.ID);
+
+                if (user == null)
+                    return false;
+
+                user.Name = dto.Name ?? user.Name;
+                user.LastName = dto.LastName ?? user.LastName;
+                user.Email = dto.Email ?? user.Email;
+                user.PhoneNumber = dto.PhoneNumber ?? user.PhoneNumber;
+                user.BillingAddress = dto.BillingAddress ?? user.BillingAddress;
+                user.BillingAddress2 = dto.BillingAddress2 ?? "";
+                user.PostalCode = dto.PostalCode ?? user.PostalCode;
+                user.RoleId = dto.Role.Id;
+                user.IdCity = dto.CityDto.Id == 0 ? user.IdCity : dto.CityDto.Id;
+                user.IdProvince = dto.ProvinceDto.Id == 0 ? user.IdProvince : dto.ProvinceDto.Id;
+                user.IdCountry = dto.CountryDto.Id == 0 ? user.IdCountry : dto.CountryDto.Id;
+
+                await _context.SaveChangesAsync();
+                await _context.Users
+                    .Include(u => u.Role)
+                    .FirstAsync(u => u.ID == user.ID);
+
+                return true;
+            }
+            catch
+            {
+                throw;
+            }
+        }
     }
 }
