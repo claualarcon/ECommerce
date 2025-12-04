@@ -12,7 +12,7 @@ namespace Ecommerce.Module.User.Controllers
 
         public UserController(IUserService userService)
         {
-            _userService = userService;        
+            _userService = userService;
         }
 
         [HttpPost("CreateUser")]
@@ -21,7 +21,7 @@ namespace Ecommerce.Module.User.Controllers
             try
             {
                 RegisterUserDto user = await _userService.CreateUserAsync(dto);
-                
+
                 if (user == null)
                     return BadRequest(new { message = "User could not be created." });
 
@@ -40,12 +40,19 @@ namespace Ecommerce.Module.User.Controllers
         [HttpGet("GetUserById/{id}")]
         public async Task<IActionResult> GetUserById(string id)
         {
-            var user = await _userService.GetUserByIdAsync(id);
-            if (user == null)
+            try
             {
-                return NotFound(new { message = "User not found." });
+                var user = await _userService.GetUserByIdAsync(id);
+                if (user == null)
+                {
+                    return NotFound(new { message = "User not found." });
+                }
+                return Ok(user);
             }
-            return Ok(user);
+            catch (Exception ex)
+            {   
+                return StatusCode(500, new { error = ex.Message });
+            }
         }
 
         [HttpGet("GetAll")]
@@ -59,5 +66,28 @@ namespace Ecommerce.Module.User.Controllers
             }
             return Ok(lstUser);
         }
+
+        [HttpPut("UpdateUser")]
+        public async Task<IActionResult> UpdateUser([FromBody] UserDto dto)
+        {
+            try
+            {
+                bool confirm = await _userService.UpdateUserAsync(dto);
+
+                if (!confirm)
+                    return BadRequest(new { message = "The user could not be updated" });
+
+                return Ok(new {message = "User Updated"});
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(422, new { error = ex.Message });
+            }
+        }
+
     }
 }

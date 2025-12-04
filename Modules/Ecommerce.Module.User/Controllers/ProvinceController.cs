@@ -31,7 +31,7 @@ namespace Ecommerce.Module.User.Controllers
         {
             var response = await _service.GetAllByCountry(id);
 
-            if (response != null)
+            if (response == null)
                 return NoContent();
 
             return Ok(response);

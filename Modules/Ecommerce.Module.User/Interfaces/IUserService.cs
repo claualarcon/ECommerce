@@ -7,6 +7,7 @@ namespace Ecommerce.Module.User.Interfaces
         Task<UserDto> GetUserByIdAsync(string id);
         Task<RegisterUserDto> CreateUserAsync(CreateUserDto dto);
         Task<List<UserDto>> GetAllAsync();
+        Task<bool> UpdateUserAsync(UserDto dto);
     }
 }
 
