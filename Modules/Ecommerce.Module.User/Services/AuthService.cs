@@ -40,7 +40,8 @@ namespace Ecommerce.Module.User.Services
             {
                 Id = user.ID.ToString(),
                 Email = user.Email,
-                Token = token
+                Token = token,
+                IdRole = user.RoleId
             };
         }
     }

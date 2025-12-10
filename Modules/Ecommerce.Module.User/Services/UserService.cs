@@ -102,6 +102,7 @@ namespace Ecommerce.Module.User.Services
                 {
                     ID = user.ID,
                     Name = user.Name,
+                    LastName = user.LastName,
                     Email = user.Email,
                     Role = new RoleDto
                     {
