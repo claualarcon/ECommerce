@@ -5,18 +5,19 @@ using Ecommerce.Module.User.Services.Security;
 using ECommerce.Module.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 public class UserPlugin : IPlugin
 {
     public string Name => "User";
 
-    public void ConfigureServices(IServiceCollection services)
+    public void ConfigureServices(IServiceCollection services, IConfiguration config)
     {
         // Registrar DbContext
         services.AddDbContext<UserDbContext>(options =>
             options.UseNpgsql(
-                "name=DefaultConnection",
+                config.GetConnectionString("DefaultConnection"),
                 x => x.MigrationsAssembly("Ecommerce.Module.User")
             ));
 

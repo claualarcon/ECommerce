@@ -18,7 +18,10 @@ namespace ECommerce.Module.Products
             services.AddControllers();
 
             services.AddDbContext<ProductsDbContext>(options =>
-                options.UseNpgsql(config.GetConnectionString("DefaultConnection")));
+                options.UseNpgsql(
+                    config.GetConnectionString("DefaultConnection"),
+                    x => x.MigrationsAssembly("ECommerce.Module.Products")
+                ));
 
             services.AddScoped<IProductService, ProductService>();
 

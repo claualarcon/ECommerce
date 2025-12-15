@@ -29,7 +29,6 @@ foreach (var assembly in pluginAssemblies)
     foreach (var pluginType in pluginTypes)
     {
         var plugin = (IPlugin)Activator.CreateInstance(pluginType)!;
-        plugin.ConfigureServices(builder.Services);
     }
 }
 
@@ -52,6 +51,18 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+
+foreach (var assembly in pluginAssemblies)
+{
+    var pluginTypes = assembly.GetTypes()
+        .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsInterface);
+
+    foreach (var pluginType in pluginTypes)
+    {
+        var plugin = (IPlugin)Activator.CreateInstance(pluginType)!;
+        plugin.ConfigureServices(builder.Services, builder.Configuration);
+    }
+}
 
 
 // -----------------------------------------------------------

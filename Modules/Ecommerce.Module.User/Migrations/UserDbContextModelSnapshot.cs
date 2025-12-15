@@ -658,6 +658,59 @@ namespace Ecommerce.Module.User.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("Users", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ID = new Guid("11111111-1111-1111-1111-111111111111"),
+                            BillingAddress = "Av. Corrientes 1234",
+                            BillingAddress2 = "Piso 5, Departamento A",
+                            CreateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@example.com",
+                            IdCity = 2,
+                            IdCountry = 1,
+                            IdProvince = 1,
+                            LastName = "Sistema",
+                            Name = "Admin",
+                            PasswordHash = "AAAAAAAAAAAAAAAAAAAAAA==:KO7lPBYEseJ4o91NI10hiTVoXfjGzX+OK00HyEzkEEs=",
+                            PhoneNumber = "+54 11 1234-5678",
+                            PostalCode = "C1043AAX",
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            ID = new Guid("22222222-2222-2222-2222-222222222222"),
+                            BillingAddress = "Av. Corrientes 1234",
+                            BillingAddress2 = "Piso 5, Departamento A",
+                            CreateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "vendor@example.com",
+                            IdCity = 2,
+                            IdCountry = 1,
+                            IdProvince = 1,
+                            LastName = "Comercio",
+                            Name = "Vendor",
+                            PasswordHash = "AAAAAAAAAAAAAAAAAAAAAA==:KO7lPBYEseJ4o91NI10hiTVoXfjGzX+OK00HyEzkEEs=",
+                            PhoneNumber = "+54 11 1234-5678",
+                            PostalCode = "C1043AAX",
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            ID = new Guid("33333333-3333-3333-3333-333333333333"),
+                            BillingAddress = "Av. Corrientes 1234",
+                            BillingAddress2 = "Piso 5, Departamento A",
+                            CreateAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "cacho.perez@example.com",
+                            IdCity = 2,
+                            IdCountry = 1,
+                            IdProvince = 1,
+                            LastName = "Pérez",
+                            Name = "cacho",
+                            PasswordHash = "AAAAAAAAAAAAAAAAAAAAAA==:KO7lPBYEseJ4o91NI10hiTVoXfjGzX+OK00HyEzkEEs=",
+                            PhoneNumber = "+54 11 1234-5678",
+                            PostalCode = "C1043AAX",
+                            RoleId = 3
+                        });
                 });
 
             modelBuilder.Entity("Ecommerce.Module.User.Models.City", b =>
