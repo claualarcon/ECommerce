@@ -16,11 +16,16 @@
 	    <PrivateAssets>all</PrivateAssets>
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	  </PackageReference>
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.11">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
 	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.15.0" />
 	</ItemGroup>
 
 	<!-- Referencias a los módulos -->
 	<ItemGroup>
+		<ProjectReference Include="..\Modules\ECommerce.Module.Product\ECommerce.Module.Products.csproj" />
 		<ProjectReference Include="..\Modules\Ecommerce.Module.User\Ecommerce.Module.User.csproj" />
 		<ProjectReference Include="..\Modules\Ecommerce.Module.Core\ECommerce.Module.Core.csproj" />
 	</ItemGroup>

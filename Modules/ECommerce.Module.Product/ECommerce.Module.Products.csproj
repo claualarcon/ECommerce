@@ -19,5 +19,8 @@
 	<ItemGroup>
 		<ProjectReference Include="..\ECommerce.Module.Core\ECommerce.Module.Core.csproj" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Migrations\" />
+	</ItemGroup>
 
 </Project>
