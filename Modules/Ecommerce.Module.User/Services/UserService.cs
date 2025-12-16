@@ -27,12 +27,6 @@ namespace Ecommerce.Module.User.Services
                 if (existingUser != null)
                     throw new Exception("User ready exist");
 
-                if (!ConfirmEmail(dto.Email, dto.EmailConfirmed))
-                {
-                    throw new Exception("Emails do not match");
-                }
-
-
                 var passwordHasher = _passwordHasher.HashPassword(dto.Password); ;
 
                 Models.User newUser = new()
@@ -43,7 +37,6 @@ namespace Ecommerce.Module.User.Services
                     PasswordHash = passwordHasher,
                     PhoneNumber = dto.PhoneNumber,
                     BillingAddress = dto.BillingAddress,
-                    BillingAddress2 = dto.BillingAddress2,
                     PostalCode = dto.PostalCode,
                     IdCountry = dto.IdCountry,
                     IdProvince = dto.IdProvince,
