@@ -34,3 +34,6 @@ appsettings.Local.json
 appsettings.*.json
 !appsettings.json
 
+# Uploads de productos
+wwwroot/uploads/products/*
+!wwwroot/uploads/products/.gitkeep

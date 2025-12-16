@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ECommerce.Module.Products.Data;
+using ECommerce.Module.Products.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ECommerce.Module.Products.Data;
-using ECommerce.Module.Products.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.Module.Products.Controllers
 {
@@ -42,6 +43,41 @@ namespace ECommerce.Module.Products.Controllers
             _db.ProductImages.Remove(img);
             await _db.SaveChangesAsync();
             return NoContent();
+        }
+
+        [HttpPost("upload")]
+        public async Task<IActionResult> UploadImage(int productId,IFormFile file)
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("Archivo inválido");
+
+            var uploadsPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot/uploads/products"
+            );
+
+            if (!Directory.Exists(uploadsPath))
+                Directory.CreateDirectory(uploadsPath);
+
+            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+            var filePath = Path.Combine(uploadsPath, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            var image = new ProductImage
+            {
+                ProductId = productId,
+                ImageUrl = $"/uploads/products/{fileName}",
+                AltText = file.FileName
+            };
+
+            _db.ProductImages.Add(image);
+            await _db.SaveChangesAsync();
+
+            return Ok(image);
         }
     }
 }
