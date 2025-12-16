@@ -97,6 +97,9 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+//servicio de imagen
+app.UseStaticFiles();
+
 // -----------------------------------------------------------
 // 5. EJECUTAR Configure() DE LOS PLUGINS
 // -----------------------------------------------------------
