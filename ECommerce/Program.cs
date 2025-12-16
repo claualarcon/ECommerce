@@ -29,8 +29,19 @@ foreach (var assembly in pluginAssemblies)
 }
 
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
 
 var app = builder.Build();
+//servicio de imagen
+app.UseStaticFiles();
 
 // Ejecutar Configure() de cada plugin
 foreach (var assembly in pluginAssemblies)
@@ -57,7 +68,7 @@ foreach (var assembly in pluginAssemblies)
         plugin.MapEndpoints(app);
     }
 }
-
+app.UseCors("AllowFrontend");
 app.MapControllers();
 
 
