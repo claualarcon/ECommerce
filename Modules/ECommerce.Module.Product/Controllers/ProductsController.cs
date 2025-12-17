@@ -27,7 +27,7 @@ namespace ECommerce.Module.Products.Controllers
         [HttpGet("{id}")]
         public IActionResult Get(int id)
         {
-            var product = _service.GetById(id);
+            var product = _service.GetByIdDto(id);  // Usamos el DTO para evitar ciclos
             return product is null ? NotFound() : Ok(product);
         }
 

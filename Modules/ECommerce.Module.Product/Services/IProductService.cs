@@ -11,7 +11,7 @@ namespace ECommerce.Module.Products.Services
     public interface IProductService
     {
         IEnumerable<ProductDto> GetAll();
-        Product? GetById(int id);
+        ProductDto? GetByIdDto(int id);
         Product Create(Product product);
         Product? Update(int id, Product product);
         bool Delete(int id);

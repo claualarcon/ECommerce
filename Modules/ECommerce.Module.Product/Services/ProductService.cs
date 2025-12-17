@@ -39,11 +39,29 @@ namespace ECommerce.Module.Products.Services
                 .ToList();
         }
 
-        public Product? GetById(int id)
-            => _db.Products
-                  .Include(p => p.Images)
-                  .FirstOrDefault(p => p.Id == id);
+        public ProductDto? GetByIdDto(int id)
+        {
+            var product = _db.Products
+                .Include(p => p.Images)
+                .AsNoTracking()
+                .FirstOrDefault(p => p.Id == id);
 
+            if (product is null)
+                return null;
+
+            return new ProductDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Price = product.Price,
+                Stock = product.Stock,
+                Images = product.Images.Select(i => new ProductImageDto
+                {
+                    Id = i.Id,
+                    ImageUrl = i.ImageUrl ?? ""
+                }).ToList()
+            };
+        }
 
         public Product Create(Product product)
         {
