@@ -92,7 +92,7 @@ namespace ECommerce.Module.Cart.Controllers
                 if (!result)
                     return NotFound(new { message = "Item del carrito no encontrado" });
 
-                return NoContent();
+                return Ok();
             }
             catch (Exception ex)
             {
@@ -109,7 +109,7 @@ namespace ECommerce.Module.Cart.Controllers
                 if (!result)
                     return NotFound(new { message = "Carrito no encontrado" });
 
-                return NoContent();
+                return Ok();
             }
             catch (Exception ex)
             {

@@ -9,7 +9,7 @@ namespace ECommerce.Module.Cart.Services
         Task<OrderDto?> GetOrderByIdAsync(int orderId);
         Task<List<OrderDto>> GetOrdersByUserIdAsync(Guid userId);
         Task<List<OrderDto>> GetAllOrdersAsync();
-        Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid? updatedBy, int? roleId);
+        Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid? updatedBy);
         Task<List<OrderDto>> GetOrdersByStatusAsync(OrderStatus status);
     }
 }

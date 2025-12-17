@@ -18,17 +18,6 @@ namespace ECommerce.Module.Cart.Controllers
             _orderService = orderService;
         }
 
-        private int? GetRoleIdFromToken()
-        {
-            var roleIdClaim = User.FindFirst("roleId")?.Value 
-                ?? User.FindFirst("RoleId")?.Value;
-
-            if (string.IsNullOrEmpty(roleIdClaim) || !int.TryParse(roleIdClaim, out int roleId))
-                return null;
-
-            return roleId;
-        }
-
         [HttpPost("CreateOrder")]
         [AllowAnonymous]
         public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto dto)
@@ -68,20 +57,8 @@ namespace ECommerce.Module.Cart.Controllers
         {
             try
             {
-                var roleId = GetRoleIdFromToken();
-                
-                // Si es Admin (1) o Vendor (2), retornar todas las órdenes
-                // Si no, retornar error o lista vacía
-                List<OrderDto> orders;
-                if (roleId.HasValue && (roleId.Value == 1 || roleId.Value == 2))
-                {
-                    orders = await _orderService.GetAllOrdersAsync();
-                }
-                else
-                {
-                    return StatusCode(403, new { message = "Se requiere rol Admin o Vendor para ver todas las órdenes" });
-                }
-
+             
+                List<OrderDto> orders = await _orderService.GetAllOrdersAsync();
                 return Ok(orders);
             }
             catch (Exception ex)
@@ -111,10 +88,6 @@ namespace ECommerce.Module.Cart.Controllers
         [HttpPut("UpdateOrderStatus/{id}")]
         public async Task<IActionResult> UpdateOrderStatus(int id, [FromBody] UpdateOrderStatusDto dto)
         {
-            var roleId = GetRoleIdFromToken();
-            if (!roleId.HasValue)
-                return StatusCode(403, new { message = "Se requiere autenticación para cambiar el estado de las órdenes" });
-
             var userIdClaim = User.FindFirst("sub")?.Value 
                 ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             Guid? userId = null;
@@ -125,7 +98,7 @@ namespace ECommerce.Module.Cart.Controllers
 
             try
             {
-                var order = await _orderService.UpdateOrderStatusAsync(id, dto.Status, userId, roleId);
+                var order = await _orderService.UpdateOrderStatusAsync(id, dto.Status, userId);
                 if (order == null)
                     return NotFound(new { message = "Orden no encontrada" });
 
@@ -144,17 +117,18 @@ namespace ECommerce.Module.Cart.Controllers
         [HttpGet("GetOrdersByStatus/{status}")]
         public async Task<IActionResult> GetOrdersByStatus(int status)
         {
-            var roleId = GetRoleIdFromToken();
-            if (!roleId.HasValue || (roleId.Value != 1 && roleId.Value != 2))
-                return StatusCode(403, new { message = "Solo administradores y vendedores pueden filtrar órdenes por estado" });
-
             try
             {
                 if (!Enum.IsDefined(typeof(OrderStatus), status))
                     return BadRequest(new { message = "Estado de orden inválido" });
 
                 var orders = await _orderService.GetOrdersByStatusAsync((OrderStatus)status);
+
+                if (orders.Count == 0)
+                    return NoContent();
+
                 return Ok(orders);
+
             }
             catch (Exception ex)
             {
