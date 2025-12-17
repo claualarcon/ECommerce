@@ -107,6 +107,7 @@ namespace ECommerce.Module.Cart.Services
                     Price = product.Price
                 };
                 _cartContext.CartItems.Add(cartItem);
+                cart.Items.Add(cartItem);//agrego para solucionar error 400
             }
 
             cart.UpdatedAt = DateTime.UtcNow;

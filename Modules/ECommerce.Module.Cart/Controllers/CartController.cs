@@ -44,8 +44,13 @@ namespace ECommerce.Module.Cart.Controllers
         {
             try
             {
-                var cartItem = await _cartService.AddItemToCartAsync(dto.UserId, dto.ProductId, dto.Quantity);
-                return Ok(cartItem);
+                var item = await _cartService.AddItemToCartAsync(
+                    dto.UserId,
+                    dto.ProductId,
+                    dto.Quantity
+                );
+
+                return Ok(item);
             }
             catch (InvalidOperationException ex)
             {
