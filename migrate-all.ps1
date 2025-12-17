@@ -47,11 +47,32 @@ if (-not $scriptPath) {
 $projectRoot = $scriptPath
 
 # Obtener la ruta del proyecto host (startup project)
-$hostProjectPath = Join-Path $projectRoot "ECommerce\ECommerce.Host.csproj"
-$startupProject = Resolve-Path $hostProjectPath -ErrorAction SilentlyContinue
+# Buscar en ambas ubicaciones posibles
+$hostProjectPath1 = Join-Path $projectRoot "ECommerce\ECommerce.Host.csproj"
+$hostProjectPath2 = Join-Path $projectRoot "Modules\ECommerce\ECommerce.Host.csproj"
+$hostProjectPath3 = Join-Path $projectRoot "Modules\ECommerce.Host\ECommerce.Host.csproj"
+
+$startupProject = $null
+if (Test-Path $hostProjectPath1) {
+    $startupProject = Resolve-Path $hostProjectPath1 -ErrorAction SilentlyContinue
+} elseif (Test-Path $hostProjectPath2) {
+    $startupProject = Resolve-Path $hostProjectPath2 -ErrorAction SilentlyContinue
+} elseif (Test-Path $hostProjectPath3) {
+    $startupProject = Resolve-Path $hostProjectPath3 -ErrorAction SilentlyContinue
+} else {
+    # Buscar recursivamente
+    $found = Get-ChildItem -Path $projectRoot -Recurse -Filter "ECommerce.Host.csproj" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($found) {
+        $startupProject = $found.FullName
+    }
+}
 
 if (-not $startupProject) {
-    Write-Host "Error: No se encontró el proyecto host en $hostProjectPath" -ForegroundColor Red
+    Write-Host "Error: No se encontró el proyecto host ECommerce.Host.csproj" -ForegroundColor Red
+    Write-Host "Buscado en:" -ForegroundColor Yellow
+    Write-Host "  - $hostProjectPath1" -ForegroundColor Yellow
+    Write-Host "  - $hostProjectPath2" -ForegroundColor Yellow
+    Write-Host "  - $hostProjectPath3" -ForegroundColor Yellow
     Write-Host "Buscando desde: $projectRoot" -ForegroundColor Yellow
     exit 1
 }
@@ -75,6 +96,11 @@ $modules = @(
         Project = Join-Path $projectRoot "Modules\ECommerce.Module.Product\ECommerce.Module.Products.csproj"
         DbContext = "ECommerce.Module.Products.Data.ProductsDbContext"
         Name = "Products Module"
+    },
+    @{
+        Project = Join-Path $projectRoot "Modules\ECommerce.Module.Cart\ECommerce.Module.Cart.csproj"
+        DbContext = "ECommerce.Module.Cart.Data.CartDbContext"
+        Name = "Cart Module"
     }
 )
 
@@ -166,7 +192,21 @@ foreach ($module in $modules) {
         
         if ($LASTEXITCODE -eq 0) {
             Write-Host "  ✓ Migración creada exitosamente para $($module.Name)" -ForegroundColor Green
-            $successCount++
+            
+            # Aplicar la migración a la base de datos
+            Write-Host "  Aplicando migración a la base de datos..." -ForegroundColor Gray
+            $updateOutput = dotnet ef database update --project "$projectPath" --startup-project "$startupProject" --context $($module.DbContext) 2>&1
+            
+            if ($LASTEXITCODE -eq 0) {
+                Write-Host "  ✓ Migración aplicada correctamente a la base de datos" -ForegroundColor Green
+                $successCount++
+            } else {
+                Write-Host "  ⚠ Migración creada pero error al aplicar a la BD:" -ForegroundColor Yellow
+                $updateOutput | Select-Object -Last 10 | ForEach-Object { 
+                    Write-Host "    $_" -ForegroundColor Yellow 
+                }
+                $successCount++ # Contamos como éxito porque la migración se creó
+            }
         } else {
             Write-Host "  ✗ Error al crear migración para $($module.Name):" -ForegroundColor Red
             Write-Host ""
