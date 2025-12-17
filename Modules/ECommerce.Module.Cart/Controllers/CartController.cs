@@ -1,7 +1,7 @@
 using ECommerce.Module.Cart.DTOs;
 using ECommerce.Module.Cart.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace ECommerce.Module.Cart.Controllers
 {
@@ -16,32 +16,17 @@ namespace ECommerce.Module.Cart.Controllers
             _cartService = cartService;
         }
 
-        private Guid? GetUserIdFromToken()
+        [HttpGet("GetCart/{userId}")]
+        public async Task<IActionResult> GetCart(Guid userId)
         {
-            var userIdClaim = User.FindFirst("sub")?.Value 
-                ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out Guid userId))
-                return null;
-
-            return userId;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetCart()
-        {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
-                var cart = await _cartService.GetCartByUserIdAsync(userId.Value);
+                var cart = await _cartService.GetCartByUserIdAsync(userId);
                 if (cart == null)
                     return Ok(new CartDto 
                     { 
                         Id = 0, 
-                        UserId = userId.Value, 
+                        UserId = userId, 
                         Items = new List<CartItemDto>(),
                         CreatedAt = DateTime.UtcNow
                     });
@@ -54,16 +39,12 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpPost("items")]
+        [HttpPost("AddItemToCart")]
         public async Task<IActionResult> AddItemToCart([FromBody] AddCartItemDto dto)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
-                var cartItem = await _cartService.AddItemToCartAsync(userId.Value, dto.ProductId, dto.Quantity);
+                var cartItem = await _cartService.AddItemToCartAsync(dto.UserId, dto.ProductId, dto.Quantity);
                 return Ok(cartItem);
             }
             catch (InvalidOperationException ex)
@@ -76,13 +57,9 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpPut("items/{id}")]
+        [HttpPut("UpdateCartItemQuantity/{id}")]
         public async Task<IActionResult> UpdateCartItemQuantity(int id, [FromBody] int quantity)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
                 var cartItem = await _cartService.UpdateCartItemQuantityAsync(id, quantity);
@@ -101,13 +78,9 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpDelete("items/{id}")]
+        [HttpDelete("RemoveCartItem/{id}")]
         public async Task<IActionResult> RemoveCartItem(int id)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
                 var result = await _cartService.RemoveCartItemAsync(id);
@@ -122,16 +95,12 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpDelete]
-        public async Task<IActionResult> ClearCart()
+        [HttpDelete("ClearCart/{userId}")]
+        public async Task<IActionResult> ClearCart(Guid userId)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
-                var result = await _cartService.ClearCartAsync(userId.Value);
+                var result = await _cartService.ClearCartAsync(userId);
                 if (!result)
                     return NotFound(new { message = "Carrito no encontrado" });
 

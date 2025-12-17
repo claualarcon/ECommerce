@@ -28,6 +28,11 @@ namespace ECommerce.Module.Cart.Services
             if (cart == null)
                 return null;
 
+            return await MapCartToDtoAsync(cart);
+        }
+
+        private async Task<CartDto> MapCartToDtoAsync(CartModel cart)
+        {
             var cartDto = new CartDto
             {
                 Id = cart.Id,

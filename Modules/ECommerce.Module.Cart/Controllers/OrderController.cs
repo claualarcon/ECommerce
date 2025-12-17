@@ -1,6 +1,7 @@
 using ECommerce.Module.Cart.DTOs;
 using ECommerce.Module.Cart.Enums;
 using ECommerce.Module.Cart.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -17,17 +18,6 @@ namespace ECommerce.Module.Cart.Controllers
             _orderService = orderService;
         }
 
-        private Guid? GetUserIdFromToken()
-        {
-            var userIdClaim = User.FindFirst("sub")?.Value 
-                ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out Guid userId))
-                return null;
-
-            return userId;
-        }
-
         private int? GetRoleIdFromToken()
         {
             var roleIdClaim = User.FindFirst("roleId")?.Value 
@@ -39,16 +29,13 @@ namespace ECommerce.Module.Cart.Controllers
             return roleId;
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateOrder()
+        [HttpPost("CreateOrder")]
+        [AllowAnonymous]
+        public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto dto)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
-                var order = await _orderService.CreateOrderFromCartAsync(userId.Value);
+                var order = await _orderService.CreateOrderFromCartAsync(dto.UserId);
                 return Created($"/api/orders/{order.Id}", order);
             }
             catch (InvalidOperationException ex)
@@ -61,19 +48,30 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpGet]
+        [HttpGet("GetOrdersByUser/{userId}")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetOrdersByUser(Guid userId)
+        {
+            try
+            {
+                var orders = await _orderService.GetOrdersByUserIdAsync(userId);
+                return Ok(orders);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { error = ex.Message });
+            }
+        }
+
+        [HttpGet("GetOrders")]
         public async Task<IActionResult> GetOrders()
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
                 var roleId = GetRoleIdFromToken();
                 
                 // Si es Admin (1) o Vendor (2), retornar todas las órdenes
-                // Si no, retornar solo las del usuario
+                // Si no, retornar error o lista vacía
                 List<OrderDto> orders;
                 if (roleId.HasValue && (roleId.Value == 1 || roleId.Value == 2))
                 {
@@ -81,7 +79,7 @@ namespace ECommerce.Module.Cart.Controllers
                 }
                 else
                 {
-                    orders = await _orderService.GetOrdersByUserIdAsync(userId.Value);
+                    return StatusCode(403, new { message = "Se requiere rol Admin o Vendor para ver todas las órdenes" });
                 }
 
                 return Ok(orders);
@@ -92,26 +90,15 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("GetOrderById/{id}")]
+        [AllowAnonymous]
         public async Task<IActionResult> GetOrderById(int id)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             try
             {
                 var order = await _orderService.GetOrderByIdAsync(id);
                 if (order == null)
                     return NotFound(new { message = "Orden no encontrada" });
-
-                var roleId = GetRoleIdFromToken();
-                // Si no es Admin/Vendor, solo puede ver sus propias órdenes
-                if (!roleId.HasValue || (roleId.Value != 1 && roleId.Value != 2))
-                {
-                    if (order.UserId != userId.Value)
-                        return Forbid();
-                }
 
                 return Ok(order);
             }
@@ -121,20 +108,24 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpPut("{id}/status")]
+        [HttpPut("UpdateOrderStatus/{id}")]
         public async Task<IActionResult> UpdateOrderStatus(int id, [FromBody] UpdateOrderStatusDto dto)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             var roleId = GetRoleIdFromToken();
             if (!roleId.HasValue)
-                return Unauthorized(new { message = "Rol no encontrado en el token" });
+                return StatusCode(403, new { message = "Se requiere autenticación para cambiar el estado de las órdenes" });
+
+            var userIdClaim = User.FindFirst("sub")?.Value 
+                ?? User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            Guid? userId = null;
+            if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid parsedUserId))
+            {
+                userId = parsedUserId;
+            }
 
             try
             {
-                var order = await _orderService.UpdateOrderStatusAsync(id, dto.Status, userId.Value, roleId.Value);
+                var order = await _orderService.UpdateOrderStatusAsync(id, dto.Status, userId, roleId);
                 if (order == null)
                     return NotFound(new { message = "Orden no encontrada" });
 
@@ -150,13 +141,9 @@ namespace ECommerce.Module.Cart.Controllers
             }
         }
 
-        [HttpGet("status/{status}")]
+        [HttpGet("GetOrdersByStatus/{status}")]
         public async Task<IActionResult> GetOrdersByStatus(int status)
         {
-            var userId = GetUserIdFromToken();
-            if (!userId.HasValue)
-                return Unauthorized(new { message = "Usuario no autenticado" });
-
             var roleId = GetRoleIdFromToken();
             if (!roleId.HasValue || (roleId.Value != 1 && roleId.Value != 2))
                 return StatusCode(403, new { message = "Solo administradores y vendedores pueden filtrar órdenes por estado" });

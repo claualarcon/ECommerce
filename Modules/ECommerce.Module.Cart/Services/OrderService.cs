@@ -108,36 +108,7 @@ namespace ECommerce.Module.Cart.Services
             if (order == null)
                 return null;
 
-            // Obtener información del usuario
-            var user = await _userContext.Users.FindAsync(order.UserId);
-
-            var orderDto = new OrderDto
-            {
-                Id = order.Id,
-                OrderNumber = order.OrderNumber,
-                UserId = order.UserId,
-                UserName = user != null ? $"{user.Name} {user.LastName}" : "Usuario no encontrado",
-                Status = order.Status,
-                TotalAmount = order.TotalAmount,
-                CreatedAt = order.CreatedAt,
-                UpdatedAt = order.UpdatedAt,
-                Items = new List<OrderItemDto>()
-            };
-
-            foreach (var item in order.Items)
-            {
-                var product = await _productsContext.Products.FindAsync(item.ProductId);
-                orderDto.Items.Add(new OrderItemDto
-                {
-                    Id = item.Id,
-                    ProductId = item.ProductId,
-                    ProductName = product?.Name ?? "Producto no encontrado",
-                    Quantity = item.Quantity,
-                    Price = item.Price
-                });
-            }
-
-            return orderDto;
+            return await MapOrderToDtoAsync(order);
         }
 
         public async Task<List<OrderDto>> GetOrdersByUserIdAsync(Guid userId)
@@ -148,40 +119,10 @@ namespace ECommerce.Module.Cart.Services
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
 
-            var user = await _userContext.Users.FindAsync(userId);
-            string userName = user != null ? $"{user.Name} {user.LastName}" : "Usuario no encontrado";
-
             var ordersDto = new List<OrderDto>();
-
             foreach (var order in orders)
             {
-                var orderDto = new OrderDto
-                {
-                    Id = order.Id,
-                    OrderNumber = order.OrderNumber,
-                    UserId = order.UserId,
-                    UserName = userName,
-                    Status = order.Status,
-                    TotalAmount = order.TotalAmount,
-                    CreatedAt = order.CreatedAt,
-                    UpdatedAt = order.UpdatedAt,
-                    Items = new List<OrderItemDto>()
-                };
-
-                foreach (var item in order.Items)
-                {
-                    var product = await _productsContext.Products.FindAsync(item.ProductId);
-                    orderDto.Items.Add(new OrderItemDto
-                    {
-                        Id = item.Id,
-                        ProductId = item.ProductId,
-                        ProductName = product?.Name ?? "Producto no encontrado",
-                        Quantity = item.Quantity,
-                        Price = item.Price
-                    });
-                }
-
-                ordersDto.Add(orderDto);
+                ordersDto.Add(await MapOrderToDtoAsync(order));
             }
 
             return ordersDto;
@@ -195,48 +136,18 @@ namespace ECommerce.Module.Cart.Services
                 .ToListAsync();
 
             var ordersDto = new List<OrderDto>();
-
             foreach (var order in orders)
             {
-                var user = await _userContext.Users.FindAsync(order.UserId);
-                string userName = user != null ? $"{user.Name} {user.LastName}" : "Usuario no encontrado";
-
-                var orderDto = new OrderDto
-                {
-                    Id = order.Id,
-                    OrderNumber = order.OrderNumber,
-                    UserId = order.UserId,
-                    UserName = userName,
-                    Status = order.Status,
-                    TotalAmount = order.TotalAmount,
-                    CreatedAt = order.CreatedAt,
-                    UpdatedAt = order.UpdatedAt,
-                    Items = new List<OrderItemDto>()
-                };
-
-                foreach (var item in order.Items)
-                {
-                    var product = await _productsContext.Products.FindAsync(item.ProductId);
-                    orderDto.Items.Add(new OrderItemDto
-                    {
-                        Id = item.Id,
-                        ProductId = item.ProductId,
-                        ProductName = product?.Name ?? "Producto no encontrado",
-                        Quantity = item.Quantity,
-                        Price = item.Price
-                    });
-                }
-
-                ordersDto.Add(orderDto);
+                ordersDto.Add(await MapOrderToDtoAsync(order));
             }
 
             return ordersDto;
         }
 
-        public async Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid updatedBy, int roleId)
+        public async Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid? updatedBy, int? roleId)
         {
-            // Validar que el usuario tenga rol Admin (1) o Vendor (2)
-            if (roleId != 1 && roleId != 2)
+            // Si se proporciona roleId, validar que sea Admin (1) o Vendor (2)
+            if (roleId.HasValue && roleId.Value != 1 && roleId.Value != 2)
                 throw new UnauthorizedAccessException("Solo los administradores y vendedores pueden cambiar el estado de las órdenes");
 
             var order = await _cartContext.Orders
@@ -263,42 +174,46 @@ namespace ECommerce.Module.Cart.Services
                 .ToListAsync();
 
             var ordersDto = new List<OrderDto>();
-
             foreach (var order in orders)
             {
-                var user = await _userContext.Users.FindAsync(order.UserId);
-                string userName = user != null ? $"{user.Name} {user.LastName}" : "Usuario no encontrado";
-
-                var orderDto = new OrderDto
-                {
-                    Id = order.Id,
-                    OrderNumber = order.OrderNumber,
-                    UserId = order.UserId,
-                    UserName = userName,
-                    Status = order.Status,
-                    TotalAmount = order.TotalAmount,
-                    CreatedAt = order.CreatedAt,
-                    UpdatedAt = order.UpdatedAt,
-                    Items = new List<OrderItemDto>()
-                };
-
-                foreach (var item in order.Items)
-                {
-                    var product = await _productsContext.Products.FindAsync(item.ProductId);
-                    orderDto.Items.Add(new OrderItemDto
-                    {
-                        Id = item.Id,
-                        ProductId = item.ProductId,
-                        ProductName = product?.Name ?? "Producto no encontrado",
-                        Quantity = item.Quantity,
-                        Price = item.Price
-                    });
-                }
-
-                ordersDto.Add(orderDto);
+                ordersDto.Add(await MapOrderToDtoAsync(order));
             }
 
             return ordersDto;
+        }
+
+        private async Task<OrderDto> MapOrderToDtoAsync(Order order)
+        {
+            var user = await _userContext.Users.FindAsync(order.UserId);
+            string userName = user != null ? $"{user.Name} {user.LastName}" : "Usuario no encontrado";
+
+            var orderDto = new OrderDto
+            {
+                Id = order.Id,
+                OrderNumber = order.OrderNumber,
+                UserId = order.UserId,
+                UserName = userName,
+                Status = order.Status,
+                TotalAmount = order.TotalAmount,
+                CreatedAt = order.CreatedAt,
+                UpdatedAt = order.UpdatedAt,
+                Items = new List<OrderItemDto>()
+            };
+
+            foreach (var item in order.Items)
+            {
+                var product = await _productsContext.Products.FindAsync(item.ProductId);
+                orderDto.Items.Add(new OrderItemDto
+                {
+                    Id = item.Id,
+                    ProductId = item.ProductId,
+                    ProductName = product?.Name ?? "Producto no encontrado",
+                    Quantity = item.Quantity,
+                    Price = item.Price
+                });
+            }
+
+            return orderDto;
         }
 
         private async Task<string> GenerateOrderNumberAsync()
