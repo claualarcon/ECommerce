@@ -35,5 +35,6 @@ appsettings.*.json
 !appsettings.json
 
 # Uploads de productos
-wwwroot/uploads/products/*
-!wwwroot/uploads/products/.gitkeep
+# Uploads de productos
+ECommerce/wwwroot/uploads/products/*
+!ECommerce/wwwroot/uploads/products/.gitkeep

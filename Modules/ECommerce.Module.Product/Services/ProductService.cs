@@ -1,11 +1,12 @@
 ﻿using ECommerce.Module.Products.Data;
+using ECommerce.Module.Products.DTOs;
 using ECommerce.Module.Products.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.Module.Products.Services
 {
@@ -18,11 +19,31 @@ namespace ECommerce.Module.Products.Services
             _db = db;
         }
 
-        public IEnumerable<Product> GetAll()
-            => _db.Products.AsNoTracking().ToList();
+        public IEnumerable<ProductDto> GetAll()
+        {
+            return _db.Products
+                .Include(p => p.Images)
+                .Select(p => new ProductDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Price = p.Price,
+                    Stock = p.Stock,
+                    Images = p.Images.Select(i => new ProductImageDto
+                    {
+                        Id = i.Id,
+                        ImageUrl = i.ImageUrl
+                    }).ToList()
+                })
+                .AsNoTracking()
+                .ToList();
+        }
 
         public Product? GetById(int id)
-            => _db.Products.Find(id);
+            => _db.Products
+                  .Include(p => p.Images)
+                  .FirstOrDefault(p => p.Id == id);
+
 
         public Product Create(Product product)
         {
