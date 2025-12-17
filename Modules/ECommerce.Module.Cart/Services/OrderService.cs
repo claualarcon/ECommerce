@@ -3,7 +3,6 @@ using ECommerce.Module.Cart.DTOs;
 using ECommerce.Module.Cart.Enums;
 using ECommerce.Module.Cart.Models;
 using ECommerce.Module.Products.Data;
-using ECommerce.Module.Products.Models;
 using Ecommerce.Module.User.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -144,12 +143,8 @@ namespace ECommerce.Module.Cart.Services
             return ordersDto;
         }
 
-        public async Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid? updatedBy, int? roleId)
+        public async Task<OrderDto?> UpdateOrderStatusAsync(int orderId, OrderStatus newStatus, Guid? updatedBy)
         {
-            // Si se proporciona roleId, validar que sea Admin (1) o Vendor (2)
-            if (roleId.HasValue && roleId.Value != 1 && roleId.Value != 2)
-                throw new UnauthorizedAccessException("Solo los administradores y vendedores pueden cambiar el estado de las órdenes");
-
             var order = await _cartContext.Orders
                 .Include(o => o.Items)
                 .FirstOrDefaultAsync(o => o.Id == orderId);
