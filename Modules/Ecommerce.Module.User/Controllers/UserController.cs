@@ -89,5 +89,26 @@ namespace Ecommerce.Module.User.Controllers
             }
         }
 
+        [HttpPut("UpdatePass")]
+        public async Task<IActionResult> UpdatePass([FromBody] ChangePassDto dto)
+        {
+            try
+            {
+                bool confirm = await _userService.UpdatePassAsync(dto);
+
+                if (!confirm)
+                    return BadRequest(new { message = "The password could not be updated" });
+
+                return Ok(new { message = "Password Updated" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(422, new { error = ex.Message });
+            }
+        }
     }
 }

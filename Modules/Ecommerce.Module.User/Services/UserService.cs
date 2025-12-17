@@ -75,11 +75,6 @@ namespace Ecommerce.Module.User.Services
             }
         }
 
-        private bool ConfirmEmail(string email, string emailConfirmed)
-        {
-            return email == emailConfirmed;
-        }
-
         public async Task<UserDto> GetUserByIdAsync(string id)
         {
             try
@@ -223,6 +218,26 @@ namespace Ecommerce.Module.User.Services
                     .Include(u => u.Role)
                     .FirstAsync(u => u.ID == user.ID);
 
+                return true;
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        public async Task<bool> UpdatePassAsync(ChangePassDto dto)
+        {
+            try
+            {
+                Models.User? user = await _context.Users.FirstOrDefaultAsync(x => x.ID == Guid.Parse(dto.Id));
+
+                if (user == null)
+                    return false;
+
+                user.PasswordHash = _passwordHasher.HashPassword(dto.newPassword);
+
+                await _context.SaveChangesAsync();
                 return true;
             }
             catch
