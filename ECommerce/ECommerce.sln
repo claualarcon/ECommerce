@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36603.0 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.3.11312.210
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.Host", "ECommerce.Host.csproj", "{DE8D03BD-B253-4EBA-A583-5367D5B6CF4A}"
 EndProject
@@ -12,6 +12,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.Module.Products", "..\Modules\ECommerce.Module.Product\ECommerce.Module.Products.csproj", "{7230C923-1CB0-47CE-BAC6-398CAA86215C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ecommerce.Module.User", "..\Modules\Ecommerce.Module.User\Ecommerce.Module.User.csproj", "{EAAF44E7-9BAB-87CF-5D04-2F54A524E112}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ECommerce.Module.Cart", "..\Modules\ECommerce.Module.Cart\ECommerce.Module.Cart.csproj", "{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,6 +37,10 @@ Global
 		{EAAF44E7-9BAB-87CF-5D04-2F54A524E112}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EAAF44E7-9BAB-87CF-5D04-2F54A524E112}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EAAF44E7-9BAB-87CF-5D04-2F54A524E112}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -43,6 +49,7 @@ Global
 		{76FF5E8F-B65F-4BC6-B267-8756684637BE} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{7230C923-1CB0-47CE-BAC6-398CAA86215C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{EAAF44E7-9BAB-87CF-5D04-2F54A524E112} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {ECA088D4-2D1B-4178-A7ED-9D153EF6C34F}

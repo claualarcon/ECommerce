@@ -27,12 +27,6 @@ namespace Ecommerce.Module.User.Services
                 if (existingUser != null)
                     throw new Exception("User ready exist");
 
-                if (!ConfirmEmail(dto.Email, dto.EmailConfirmed))
-                {
-                    throw new Exception("Emails do not match");
-                }
-
-
                 var passwordHasher = _passwordHasher.HashPassword(dto.Password); ;
 
                 Models.User newUser = new()
@@ -43,7 +37,6 @@ namespace Ecommerce.Module.User.Services
                     PasswordHash = passwordHasher,
                     PhoneNumber = dto.PhoneNumber,
                     BillingAddress = dto.BillingAddress,
-                    BillingAddress2 = dto.BillingAddress2,
                     PostalCode = dto.PostalCode,
                     IdCountry = dto.IdCountry,
                     IdProvince = dto.IdProvince,
@@ -80,11 +73,6 @@ namespace Ecommerce.Module.User.Services
             {
                 throw ex;
             }
-        }
-
-        private bool ConfirmEmail(string email, string emailConfirmed)
-        {
-            return email == emailConfirmed;
         }
 
         public async Task<UserDto> GetUserByIdAsync(string id)
@@ -230,6 +218,26 @@ namespace Ecommerce.Module.User.Services
                     .Include(u => u.Role)
                     .FirstAsync(u => u.ID == user.ID);
 
+                return true;
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        public async Task<bool> UpdatePassAsync(ChangePassDto dto)
+        {
+            try
+            {
+                Models.User? user = await _context.Users.FirstOrDefaultAsync(x => x.ID == Guid.Parse(dto.Id));
+
+                if (user == null)
+                    return false;
+
+                user.PasswordHash = _passwordHasher.HashPassword(dto.newPassword);
+
+                await _context.SaveChangesAsync();
                 return true;
             }
             catch
