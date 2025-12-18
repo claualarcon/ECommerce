@@ -1,4 +1,4 @@
-﻿using ECommerce.Module.Products.Data;
+using ECommerce.Module.Products.Data;
 using ECommerce.Module.Products.DTOs;
 using ECommerce.Module.Products.Models;
 using Microsoft.EntityFrameworkCore;
@@ -95,6 +95,18 @@ namespace ECommerce.Module.Products.Services
             _db.Products.Remove(product);
             _db.SaveChanges();
             return true;
+        }
+
+        public IEnumerable<CategoryDto> GetCategories()
+        {
+            return _db.Categories
+                .Select(c => new CategoryDto
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .AsNoTracking()
+                .ToList();
         }
     }
 }

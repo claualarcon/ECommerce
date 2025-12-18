@@ -1,0 +1,637 @@
+{
+	"info": {
+		"_postman_id": "4e9169b6-b814-4d90-9454-698b012fc124",
+		"name": "Ecommerce",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37131978"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"cacho.perez@example.com\",\r\n    \"password\": \"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/Auth/Login",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Auth",
+								"Login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "CreateUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"name\": \"cacho\",\r\n  \"lastName\": \"Pérez\",\r\n  \"email\": \"cacho.perez@example.com\",\r\n  \"emailconfirmed\":\"cacho.perez@example.com\",\r\n  \"password\": \"123456\",\r\n  \"phoneNumber\": \"+54 11 1234-5678\",\r\n  \"billingAddress\": \"Av. Corrientes 1234\",\r\n  \"billingAddress2\": \"Piso 5, Departamento A\",\r\n  \"postalCode\": \"C1043AAX\",\r\n  \"idCountry\": 1,\r\n  \"idProvince\": 1,\r\n  \"idCity\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/User/CreateUser",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"User",
+								"CreateUser"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/user/GetUserById/bdf4c1e8-e602-474f-bee2-fa683cb80ef5",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"user",
+								"GetUserById",
+								"bdf4c1e8-e602-474f-bee2-fa683cb80ef5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAll",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/user/GetAll",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"user",
+								"GetAll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateUser",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n        \"id\": \"bdf4c1e8-e602-474f-bee2-fa683cb80ef5\",\r\n        \"name\": \"Juanito\",\r\n        \"lastName\": \"Juarez\",\r\n        \"email\": \"juan.perez@example.com\",\r\n        \"phoneNumber\": \"+54 11 1234-5678\",\r\n        \"billingAddress\": \"Av. Corrientes 1234\",\r\n        \"billingAddress2\": \"Piso 5, Departamento A\",\r\n        \"postalCode\": \"C1043AAX\",\r\n        \"role\": {\r\n            \"id\": 3,\r\n            \"name\": \"User\"\r\n        },\r\n        \"cityDto\": {\r\n            \"id\": 2,\r\n            \"name\": \"La Matanza\"\r\n        },\r\n        \"provinceDto\": {\r\n            \"id\": 1,\r\n            \"name\": \"Buenos Aires\"\r\n        },\r\n        \"countryDto\": {\r\n            \"id\": 1,\r\n            \"name\": \"Argentina\"\r\n        }\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/user/UpdateUser",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"user",
+								"UpdateUser"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Province",
+			"item": [
+				{
+					"name": "GetAll",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/province/GetAll",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"province",
+								"GetAll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/province/GetById/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"province",
+								"GetById",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllByCountry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/province/GetAllByCountry/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"province",
+								"GetAllByCountry",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "City",
+			"item": [
+				{
+					"name": "GetAll",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/city/GetAll",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"city",
+								"GetAll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/city/GetById/111",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"city",
+								"GetById",
+								"111"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllByProvince",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/city/GetAllByProvince/21",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"city",
+								"GetAllByProvince",
+								"21"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Country",
+			"item": [
+				{
+					"name": "GetAll",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/country/GetAll",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"country",
+								"GetAll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/country/GetById/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"country",
+								"GetById",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "GetAll",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/products",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "AddItemCart",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"1f3bbb35-5646-4da6-9690-950e0033df94\",\r\n    \"productId\": 2,\r\n    \"quantity\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/cart/AddItemToCart",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"cart",
+								"AddItemToCart"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetCart",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/cart/GetCart/26b9cb9e-6b3d-4341-a1e8-9e6a8b512788",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"cart",
+								"GetCart",
+								"26b9cb9e-6b3d-4341-a1e8-9e6a8b512788"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateCartItemQuantity",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": " 3",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/cart/UpdateCartItemQuantity/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"cart",
+								"UpdateCartItemQuantity",
+								"1"
+							],
+							"query": [
+								{
+									"key": "quantity",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RemoveCartItem",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/cart/RemoveCartItem/4",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"cart",
+								"RemoveCartItem",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ClearCart",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/cart/ClearCart/1f3bbb35-5646-4da6-9690-950e0033df94",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"cart",
+								"ClearCart",
+								"1f3bbb35-5646-4da6-9690-950e0033df94"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "CreateOrder",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"UserId\": \"1f3bbb35-5646-4da6-9690-950e0033df94\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/Order/CreateOrder",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"CreateOrder"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetOrdersByUser",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/Order/GetOrdersByUser/1f3bbb35-5646-4da6-9690-950e0033df94",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"GetOrdersByUser",
+								"1f3bbb35-5646-4da6-9690-950e0033df94"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetOrders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrl}}/Order/GetOrders",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"GetOrders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetOrderById",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/Order/GetOrderById/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"GetOrderById",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateOrderStatus",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": 3\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/Order/UpdateOrderStatus/id",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"UpdateOrderStatus",
+								"id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetOrdersByStatus",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/Order/GetOrdersByStatus/2",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"Order",
+								"GetOrdersByStatus",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BaseUrl",
+			"value": ""
+		}
+	]
+}

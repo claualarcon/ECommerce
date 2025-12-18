@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,5 +15,6 @@ namespace ECommerce.Module.Products.Services
         Product Create(Product product);
         Product? Update(int id, Product product);
         bool Delete(int id);
+        IEnumerable<CategoryDto> GetCategories();
     }
 }
