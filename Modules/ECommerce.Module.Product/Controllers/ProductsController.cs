@@ -1,4 +1,4 @@
-﻿using ECommerce.Module.Products.Services;
+using ECommerce.Module.Products.Services;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ECommerce.Module.Products.Models;
+using ECommerce.Module.Products.DTOs;
 
 
 namespace ECommerce.Module.Products.Controllers
@@ -23,6 +24,9 @@ namespace ECommerce.Module.Products.Controllers
 
         [HttpGet]
         public IActionResult GetAll() => Ok(_service.GetAll());
+
+        [HttpGet("GetCategories")]
+        public IActionResult GetCategories() => Ok(_service.GetCategories());
 
         [HttpGet("{id}")]
         public IActionResult Get(int id)
