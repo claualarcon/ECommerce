@@ -35,7 +35,7 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Modules\ECommerce.Module.Product\ECommerce.Module.Products.csproj" />
 		<ProjectReference Include="..\Modules\Ecommerce.Module.User\Ecommerce.Module.User.csproj" />
-		<ProjectReference Include="..\Modules\Ecommerce.Module.Core\ECommerce.Module.Core.csproj" />
+		<ProjectReference Include="..\Modules\ECommerce.Module.Core\ECommerce.Module.Core.csproj" />
 		<ProjectReference Include="..\Modules\ECommerce.Module.Cart\ECommerce.Module.Cart.csproj" />
 	</ItemGroup>
 

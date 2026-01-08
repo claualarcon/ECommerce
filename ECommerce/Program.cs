@@ -12,8 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 // -----------------------------------------------------------
 var pluginAssemblyPaths = Directory.GetFiles(
     AppContext.BaseDirectory,
-    "Ecommerce.Module.*.dll"
+    "*Module*.dll"
 );
+
 
 var pluginAssemblies = pluginAssemblyPaths
     .Select(Assembly.LoadFrom)
